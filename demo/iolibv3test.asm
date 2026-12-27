@@ -33,6 +33,17 @@
 	sta	counter+1
 	sta	counter+2
 	sta	counter+3
+
+	// test file not found
+	ldx #'x'
+	ldy #'y'
+	jsr iolib.load
+	bcs !+
+	// no error for load => error
+	lda #$32
+	sta ted.border
+	jmp *
+!:
 	cli
 	ldx	#'t'
 	ldy	#'e'

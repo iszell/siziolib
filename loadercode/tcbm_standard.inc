@@ -166,11 +166,11 @@ filename:
 eofmarker:
 	.byte 0
 
-.if(*>io_base + $100) {
-	.error "Build too long: $" + toHexString(*-io_base-$100, 4)
-} else {
-	.print ". . space remaining: $" + toHexString($100-(* - io_base), 4)
-}
+	.if(*>io_base + $100) {
+		.error "Build too long: $" + toHexString(*-io_base-$100, 4)
+	} else {
+		.print ". . space remaining: $" + toHexString($100-(* - io_base), 4)
+	}
 
 }
 }
