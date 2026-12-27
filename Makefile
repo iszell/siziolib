@@ -27,8 +27,8 @@ testdisk.d64 testdisk.d71 testdisk.d81: $(SUBDIRS)
 		-f demo -w demo/demo.prg \
 		-f iolibv3test -w demo/iolibv3test.prg \
 		-f iolibv3exotest -w demo/iolibv3exotest.prg \
-		-f b1 -w demo/bitmap1.bin \
-		-f e1 -w demo/bitmapexodata.prg \
+		-f b1 -w demo/b1.prg \
+		-f e1 -w demo/e1.prg \
 		-f testdata -w demo/testdata.prg \
 		-f exotestdata -w demo/exotestdata.prg \
 		-f "hwdetect-plus4" -w hwdetect/hwdetectplus4.prg \

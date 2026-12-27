@@ -2,14 +2,14 @@
 	#import	"plus4_io_map.inc"
 	#import	"iolib_def.inc"
 
-// WARNING! C16STM does not use this!
+// WARNING! C16STM and TCBM standard loader do not use this!
 
 .macro	plus4load(readbyte, writebyte, sync, hardsync) {
 .label	ptr	= iolib.io_loadptr
 	stx filename
 	sty filename+1
 	jsr hardsync
-	lda #2
+	lda #2			// dummy write: originally perhaps file name length but not used by drive side code
 	jsr writebyte
 	lda filename
 	jsr writebyte
@@ -17,7 +17,7 @@
 	jsr writebyte
 	jsr sync
 
-	jsr readbyte
+	jsr readbyte2
 #if need_loadflag
 	bit iolib.io_loadflag
 	bpl !+
@@ -26,7 +26,8 @@
 #endif
 	sta ptr
 	pha
-	jsr readbyte
+	jsr readbyte2
+!:
 #if need_loadflag
 	bit iolib.io_loadflag
 	bpl !+
@@ -35,12 +36,6 @@
 #endif
 	sta ptr+1
 	pha
-	cmp #$fe
-	bne !+
-	jsr readbyte
-	jsr readbyte
-	sec
-	jmp loaderror
 !:	ldy #0
 loadloop:
 	jsr readbyte
@@ -70,7 +65,13 @@ loaderror:
 	sta ptr
 	ldx filename
 	ldy filename+1
-	rts
+!:	rts
+
+readbyte2:
+	jsr readbyte
+	cmp #$ac
+	bne !-
+	jmp readbyte
 
 filename:
 	.byte 0, 0
